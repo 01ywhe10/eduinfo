@@ -16,6 +16,7 @@
 | 2026 교육진행현황 복구본 | `2026-training-progress-recovery.xlsx` | 직접 참조 없음 | 직접 연결 없음 | 복구용 통합 문서 |
 | 2026 교육진행현황 최신반영 | `2026-training-progress-latest.xlsx` | 직접 참조 없음 | 직접 연결 없음 | 최신 데이터 반영 통합 문서 |
 | 2026 교육진행현황 출석반영 | `2026-training-progress-attendance.xlsx` | 직접 참조 없음 | 직접 연결 없음 | 출석 데이터 반영 통합 문서 |
+| 참여율 집계 양식 다운로드 | `downloads/2026-training-progress-attendance_261204.xlsx` | `Admin.html` 상단 다운로드 버튼 | 직접 연결 없음 | 2026-12-04 기준 출석·이수현황 반영본. 자동 갱신되지 않으며 새 기준일 반영 시 파일과 버튼 링크·표시일을 함께 변경 |
 
 ## Supabase 테이블
 
