@@ -64,10 +64,16 @@
     return merged;
   }
 
-  async function pullPrivate() {
-    if (!client) return readLocal();
+  async function fetchPrivateRows() {
+    if (!client) throw new Error('이수현황 데이터베이스에 연결할 수 없습니다.');
     const { data, error } = await client.from('course_status_private').select('*').order('course_id');
     if (error) throw error;
+    return data;
+  }
+
+  async function pullPrivate() {
+    if (!client) return readLocal();
+    const data = await fetchPrivateRows();
     if (!data.length) return null;
     const next = rowsToStatus(data, readLocal());
     localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
@@ -118,7 +124,7 @@
       .subscribe();
   }
 
-  window.completionSync = { configured, client, pullPublic, pullPrivate, push, signIn, hasSession, subscribe };
+  window.completionSync = { configured, client, pullPublic, pullPrivate, fetchPrivateRows, push, signIn, hasSession, subscribe };
   if (configured) {
     pullPublic().finally(subscribe);
   }

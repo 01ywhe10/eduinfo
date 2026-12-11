@@ -5,14 +5,14 @@
  * (processLvl, maintLvl, qualityLvl) in traineeData (via localStorage).
  */
 
-function buildDynamicCourseTraineeMap() {
+function buildDynamicCourseTraineeMap(trainees) {
   const map = {};
   
   // 1. Fetch latest trainee list (prefer localStorage, fallback to global traineeData)
-  let currentTrainees = [];
-  if (typeof getStoredTraineeData === 'function') {
+  let currentTrainees = trainees || [];
+  if (!trainees && typeof getStoredTraineeData === 'function') {
     currentTrainees = getStoredTraineeData();
-  } else {
+  } else if (!trainees) {
     try {
       const stored = localStorage.getItem('sampyo_trainee_data');
       if (stored) {

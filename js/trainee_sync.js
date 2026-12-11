@@ -17,15 +17,17 @@
     }
   }
 
-  async function pull() {
+  async function pull({ strict = false } = {}) {
     const c = getClient();
-    if (!c) return null;
     try {
+      if (!c && !strict) return null;
       const user = await getAdminUser();
+      if (!user && strict) throw new Error('교육대상자 명부를 조회하려면 관리자 로그인이 필요합니다.');
       if (!user) return null;
 
       const { data, error } = await c.from('trainees').select('*').order('created_at');
       if (error) {
+        if (strict) throw error;
         console.warn('Supabase 교육대상자 목록 조회 건너뜀:', error.message);
         return null;
       }
@@ -45,6 +47,7 @@
         phone: r.phone || ''
       }));
     } catch (error) {
+      if (strict) throw error;
       console.warn('Supabase pull 오류:', error);
       return null;
     }
